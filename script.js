@@ -1,4 +1,3 @@
-
 function addStudent() {
     let name = document.getElementById("name").value;
     let roll = document.getElementById("roll").value;
@@ -9,7 +8,17 @@ function addStudent() {
         return;
     }
 
+    let table = document.getElementById("studentsList");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).textContent = name;
+    row.insertCell(1).textContent = roll;
+    row.insertCell(2).textContent = branch;
+
     alert("Student Added Successfully!");
 
-    console.log(name, roll, branch);
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+    document.getElementById("branch").value = "";
 }
